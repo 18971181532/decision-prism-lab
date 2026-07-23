@@ -1,0 +1,677 @@
+{
+  "generatedBy": "npm run example",
+  "generatedFor": "Decision Prism technology architecture scenario",
+  "options": {
+    "seed": "portfolio-example-20260723",
+    "simulations": 10000,
+    "riskTolerance": 0.4,
+    "weightVolatility": 0.12
+  },
+  "analysis": {
+    "version": 1,
+    "model": {
+      "title": "Architecture for a new analytics platform",
+      "question": "Which technical direction offers the most robust delivery path?",
+      "criteria": [
+        {
+          "id": "delivery",
+          "name": "Delivery velocity",
+          "weight": 27,
+          "direction": "maximize",
+          "min": 0,
+          "max": 100,
+          "unit": "index"
+        },
+        {
+          "id": "reliability",
+          "name": "Reliability",
+          "weight": 24,
+          "direction": "maximize",
+          "min": 0,
+          "max": 100,
+          "unit": "index"
+        },
+        {
+          "id": "ecosystem",
+          "name": "Ecosystem depth",
+          "weight": 18,
+          "direction": "maximize",
+          "min": 0,
+          "max": 100,
+          "unit": "index"
+        },
+        {
+          "id": "cost",
+          "name": "Annual operating cost",
+          "weight": 16,
+          "direction": "minimize",
+          "min": 0,
+          "max": 250,
+          "unit": "$k"
+        },
+        {
+          "id": "hiring",
+          "name": "Hiring reach",
+          "weight": 15,
+          "direction": "maximize",
+          "min": 0,
+          "max": 100,
+          "unit": "index"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "typescript",
+          "name": "TypeScript modular monolith",
+          "color": "#7868e6",
+          "values": {
+            "delivery": {
+              "value": 90,
+              "uncertainty": 6
+            },
+            "reliability": {
+              "value": 72,
+              "uncertainty": 8
+            },
+            "ecosystem": {
+              "value": 94,
+              "uncertainty": 4
+            },
+            "cost": {
+              "value": 118,
+              "uncertainty": 18
+            },
+            "hiring": {
+              "value": 91,
+              "uncertainty": 5
+            }
+          }
+        },
+        {
+          "id": "go",
+          "name": "Go service platform",
+          "color": "#21a6a1",
+          "values": {
+            "delivery": {
+              "value": 72,
+              "uncertainty": 9
+            },
+            "reliability": {
+              "value": 90,
+              "uncertainty": 5
+            },
+            "ecosystem": {
+              "value": 76,
+              "uncertainty": 7
+            },
+            "cost": {
+              "value": 96,
+              "uncertainty": 14
+            },
+            "hiring": {
+              "value": 68,
+              "uncertainty": 9
+            }
+          }
+        },
+        {
+          "id": "rust",
+          "name": "Rust performance core",
+          "color": "#e46f44",
+          "values": {
+            "delivery": {
+              "value": 50,
+              "uncertainty": 12
+            },
+            "reliability": {
+              "value": 95,
+              "uncertainty": 3
+            },
+            "ecosystem": {
+              "value": 61,
+              "uncertainty": 9
+            },
+            "cost": {
+              "value": 82,
+              "uncertainty": 16
+            },
+            "hiring": {
+              "value": 38,
+              "uncertainty": 10
+            }
+          }
+        },
+        {
+          "id": "managed",
+          "name": "Managed cloud stack",
+          "color": "#d2a72c",
+          "values": {
+            "delivery": {
+              "value": 84,
+              "uncertainty": 7
+            },
+            "reliability": {
+              "value": 86,
+              "uncertainty": 6
+            },
+            "ecosystem": {
+              "value": 83,
+              "uncertainty": 6
+            },
+            "cost": {
+              "value": 202,
+              "uncertainty": 28
+            },
+            "hiring": {
+              "value": 78,
+              "uncertainty": 7
+            }
+          }
+        }
+      ]
+    },
+    "deterministic": [
+      {
+        "alternativeId": "typescript",
+        "name": "TypeScript modular monolith",
+        "color": "#7868e6",
+        "score": 80.598,
+        "contributions": [
+          {
+            "criterionId": "delivery",
+            "criterionName": "Delivery velocity",
+            "normalizedValue": 0.9,
+            "normalizedWeight": 0.27,
+            "contribution": 24.3
+          },
+          {
+            "criterionId": "reliability",
+            "criterionName": "Reliability",
+            "normalizedValue": 0.72,
+            "normalizedWeight": 0.24,
+            "contribution": 17.28
+          },
+          {
+            "criterionId": "ecosystem",
+            "criterionName": "Ecosystem depth",
+            "normalizedValue": 0.94,
+            "normalizedWeight": 0.18,
+            "contribution": 16.92
+          },
+          {
+            "criterionId": "cost",
+            "criterionName": "Annual operating cost",
+            "normalizedValue": 0.528,
+            "normalizedWeight": 0.16,
+            "contribution": 8.448
+          },
+          {
+            "criterionId": "hiring",
+            "criterionName": "Hiring reach",
+            "normalizedValue": 0.91,
+            "normalizedWeight": 0.15,
+            "contribution": 13.65
+          }
+        ]
+      },
+      {
+        "alternativeId": "go",
+        "name": "Go service platform",
+        "color": "#21a6a1",
+        "score": 74.776,
+        "contributions": [
+          {
+            "criterionId": "delivery",
+            "criterionName": "Delivery velocity",
+            "normalizedValue": 0.72,
+            "normalizedWeight": 0.27,
+            "contribution": 19.44
+          },
+          {
+            "criterionId": "reliability",
+            "criterionName": "Reliability",
+            "normalizedValue": 0.9,
+            "normalizedWeight": 0.24,
+            "contribution": 21.6
+          },
+          {
+            "criterionId": "ecosystem",
+            "criterionName": "Ecosystem depth",
+            "normalizedValue": 0.76,
+            "normalizedWeight": 0.18,
+            "contribution": 13.68
+          },
+          {
+            "criterionId": "cost",
+            "criterionName": "Annual operating cost",
+            "normalizedValue": 0.616,
+            "normalizedWeight": 0.16,
+            "contribution": 9.856
+          },
+          {
+            "criterionId": "hiring",
+            "criterionName": "Hiring reach",
+            "normalizedValue": 0.68,
+            "normalizedWeight": 0.15,
+            "contribution": 10.2
+          }
+        ]
+      },
+      {
+        "alternativeId": "managed",
+        "name": "Managed cloud stack",
+        "color": "#d2a72c",
+        "score": 73.032,
+        "contributions": [
+          {
+            "criterionId": "delivery",
+            "criterionName": "Delivery velocity",
+            "normalizedValue": 0.84,
+            "normalizedWeight": 0.27,
+            "contribution": 22.68
+          },
+          {
+            "criterionId": "reliability",
+            "criterionName": "Reliability",
+            "normalizedValue": 0.86,
+            "normalizedWeight": 0.24,
+            "contribution": 20.64
+          },
+          {
+            "criterionId": "ecosystem",
+            "criterionName": "Ecosystem depth",
+            "normalizedValue": 0.83,
+            "normalizedWeight": 0.18,
+            "contribution": 14.94
+          },
+          {
+            "criterionId": "cost",
+            "criterionName": "Annual operating cost",
+            "normalizedValue": 0.192,
+            "normalizedWeight": 0.16,
+            "contribution": 3.072
+          },
+          {
+            "criterionId": "hiring",
+            "criterionName": "Hiring reach",
+            "normalizedValue": 0.78,
+            "normalizedWeight": 0.15,
+            "contribution": 11.7
+          }
+        ]
+      },
+      {
+        "alternativeId": "rust",
+        "name": "Rust performance core",
+        "color": "#e46f44",
+        "score": 63.732,
+        "contributions": [
+          {
+            "criterionId": "delivery",
+            "criterionName": "Delivery velocity",
+            "normalizedValue": 0.5,
+            "normalizedWeight": 0.27,
+            "contribution": 13.5
+          },
+          {
+            "criterionId": "reliability",
+            "criterionName": "Reliability",
+            "normalizedValue": 0.95,
+            "normalizedWeight": 0.24,
+            "contribution": 22.8
+          },
+          {
+            "criterionId": "ecosystem",
+            "criterionName": "Ecosystem depth",
+            "normalizedValue": 0.61,
+            "normalizedWeight": 0.18,
+            "contribution": 10.98
+          },
+          {
+            "criterionId": "cost",
+            "criterionName": "Annual operating cost",
+            "normalizedValue": 0.672,
+            "normalizedWeight": 0.16,
+            "contribution": 10.752
+          },
+          {
+            "criterionId": "hiring",
+            "criterionName": "Hiring reach",
+            "normalizedValue": 0.38,
+            "normalizedWeight": 0.15,
+            "contribution": 5.7
+          }
+        ]
+      }
+    ],
+    "monteCarlo": {
+      "seed": "portfolio-example-20260723",
+      "simulations": 10000,
+      "riskTolerance": 0.4,
+      "weightVolatility": 0.12,
+      "recommendation": "typescript",
+      "summaries": [
+        {
+          "alternativeId": "typescript",
+          "name": "TypeScript modular monolith",
+          "color": "#7868e6",
+          "probabilityBest": 0.8724,
+          "meanScore": 80.5462,
+          "p10": 76.7132,
+          "median": 80.5453,
+          "p90": 84.4289,
+          "expectedRegret": 0.2741,
+          "robustIndex": 84.2062
+        },
+        {
+          "alternativeId": "go",
+          "name": "Go service platform",
+          "color": "#21a6a1",
+          "probabilityBest": 0.0926,
+          "meanScore": 74.7685,
+          "p10": 70.477,
+          "median": 74.7788,
+          "p90": 79.1811,
+          "expectedRegret": 6.0519,
+          "robustIndex": 62.4155
+        },
+        {
+          "alternativeId": "managed",
+          "name": "Managed cloud stack",
+          "color": "#d2a72c",
+          "probabilityBest": 0.0347,
+          "meanScore": 73.0532,
+          "p10": 68.5578,
+          "median": 73.0729,
+          "p90": 77.5224,
+          "expectedRegret": 7.7671,
+          "robustIndex": 59.7467
+        },
+        {
+          "alternativeId": "rust",
+          "name": "Rust performance core",
+          "color": "#e46f44",
+          "probabilityBest": 0.0003,
+          "meanScore": 63.7056,
+          "p10": 58.1334,
+          "median": 63.7729,
+          "p90": 69.2072,
+          "expectedRegret": 17.1148,
+          "robustIndex": 51.3973
+        }
+      ],
+      "pairwise": [
+        {
+          "alternativeId": "typescript",
+          "probabilities": {
+            "typescript": 1,
+            "go": 0.9013,
+            "rust": 0.9992,
+            "managed": 0.9527
+          }
+        },
+        {
+          "alternativeId": "go",
+          "probabilities": {
+            "typescript": 0.0988,
+            "go": 1,
+            "rust": 0.9792,
+            "managed": 0.6409
+          }
+        },
+        {
+          "alternativeId": "rust",
+          "probabilities": {
+            "typescript": 0.0008,
+            "go": 0.0208,
+            "rust": 1,
+            "managed": 0.0423
+          }
+        },
+        {
+          "alternativeId": "managed",
+          "probabilities": {
+            "typescript": 0.0473,
+            "go": 0.3591,
+            "rust": 0.9577,
+            "managed": 1
+          }
+        }
+      ]
+    },
+    "sensitivity": [
+      {
+        "criterionId": "delivery",
+        "name": "Delivery velocity",
+        "influence": 1,
+        "winnerChanges": 0,
+        "winners": [
+          {
+            "factor": 0,
+            "winner": "typescript"
+          },
+          {
+            "factor": 0.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 2,
+            "winner": "typescript"
+          }
+        ]
+      },
+      {
+        "criterionId": "hiring",
+        "name": "Hiring reach",
+        "influence": 0.7361,
+        "winnerChanges": 0,
+        "winners": [
+          {
+            "factor": 0,
+            "winner": "typescript"
+          },
+          {
+            "factor": 0.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 2,
+            "winner": "typescript"
+          }
+        ]
+      },
+      {
+        "criterionId": "cost",
+        "name": "Annual operating cost",
+        "influence": 0.7111,
+        "winnerChanges": 0,
+        "winners": [
+          {
+            "factor": 0,
+            "winner": "typescript"
+          },
+          {
+            "factor": 0.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 2,
+            "winner": "typescript"
+          }
+        ]
+      },
+      {
+        "criterionId": "ecosystem",
+        "name": "Ecosystem depth",
+        "influence": 0.55,
+        "winnerChanges": 0,
+        "winners": [
+          {
+            "factor": 0,
+            "winner": "typescript"
+          },
+          {
+            "factor": 0.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 2,
+            "winner": "typescript"
+          }
+        ]
+      },
+      {
+        "criterionId": "reliability",
+        "name": "Reliability",
+        "influence": 0.5111,
+        "winnerChanges": 0,
+        "winners": [
+          {
+            "factor": 0,
+            "winner": "typescript"
+          },
+          {
+            "factor": 0.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1,
+            "winner": "typescript"
+          },
+          {
+            "factor": 1.5,
+            "winner": "typescript"
+          },
+          {
+            "factor": 2,
+            "winner": "typescript"
+          }
+        ]
+      }
+    ],
+    "pareto": {
+      "front": [
+        "typescript",
+        "go",
+        "rust",
+        "managed"
+      ],
+      "dominatedBy": {
+        "typescript": [],
+        "go": [],
+        "rust": [],
+        "managed": []
+      },
+      "normalized": {
+        "typescript": [
+          0.9,
+          0.72,
+          0.94,
+          0.528,
+          0.91
+        ],
+        "go": [
+          0.72,
+          0.9,
+          0.76,
+          0.616,
+          0.68
+        ],
+        "rust": [
+          0.5,
+          0.95,
+          0.61,
+          0.6719999999999999,
+          0.38
+        ],
+        "managed": [
+          0.84,
+          0.86,
+          0.83,
+          0.19199999999999995,
+          0.78
+        ]
+      }
+    },
+    "stress": {
+      "baseWinner": "typescript",
+      "stableShare": 1,
+      "cases": [
+        {
+          "removedCriterion": "delivery",
+          "removedName": "Delivery velocity",
+          "winner": "typescript",
+          "score": 77.1205,
+          "changed": false
+        },
+        {
+          "removedCriterion": "reliability",
+          "removedName": "Reliability",
+          "winner": "typescript",
+          "score": 83.3132,
+          "changed": false
+        },
+        {
+          "removedCriterion": "ecosystem",
+          "removedName": "Ecosystem depth",
+          "winner": "typescript",
+          "score": 77.656,
+          "changed": false
+        },
+        {
+          "removedCriterion": "cost",
+          "removedName": "Annual operating cost",
+          "winner": "typescript",
+          "score": 85.8929,
+          "changed": false
+        },
+        {
+          "removedCriterion": "hiring",
+          "removedName": "Hiring reach",
+          "winner": "typescript",
+          "score": 78.7623,
+          "changed": false
+        }
+      ]
+    },
+    "explanation": {
+      "recommendation": "typescript",
+      "strongestCriterion": "delivery",
+      "strongestContribution": 24.3,
+      "weakestCriterion": "cost",
+      "weakestPerformance": 0.528
+    }
+  }
+}

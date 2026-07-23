@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An explainable multi-criteria decision laboratory with Monte Carlo robustness, regret, sensitivity, and Pareto analysis.">
+  <title>Decision Prism Lab</title>
+  <link rel="stylesheet" href="styles.css?v=1.0.1">
+</head>
+<body>
+  <div class="aurora aurora-a"></div><div class="aurora aurora-b"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Decision Prism home"><i>◆</i><span><strong>Decision Prism</strong><small>robust choice laboratory</small></span></a>
+    <div class="system-state"><span></span> uncertainty engine ready</div>
+    <a class="source-link" href="https://github.com/18971181532/decision-prism-lab">Source ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div><p class="eyebrow">Decisions that survive changed assumptions</p><h1>See choices through<br><em>more than one future.</em></h1></div>
+      <div class="hero-copy"><p>A high score can hide a fragile answer. Decision Prism perturbs assumptions thousands of times, then exposes the option that remains useful—not merely the one that wins once.</p><div class="hero-metrics"><span><b>10k</b> possible futures</span><span><b>5</b> diagnostic lenses</span><span><b>100%</b> local analysis</span></div></div>
+    </section>
+
+    <section class="lab-shell">
+      <aside class="control-panel">
+        <div class="panel-heading"><span>Analysis protocol</span><small>01</small></div>
+        <label for="scenario">Decision scenario</label>
+        <div class="split-row">
+          <select id="scenario"><option value="technology">Technology architecture</option><option value="mobility">Urban mobility pilot</option><option value="research">Research strategy</option></select>
+          <button id="load-scenario" type="button">Load</button>
+        </div>
+        <p id="scenario-description" class="field-note">Compare delivery speed, reliability, ecosystem depth, operating cost, and hiring reach.</p>
+
+        <label for="simulations">Simulation depth</label>
+        <select id="simulations"><option value="1000">1,000 · quick scan</option><option value="3000" selected>3,000 · balanced</option><option value="10000">10,000 · deep analysis</option></select>
+
+        <label for="risk">Risk attitude <span id="risk-value">balanced · 45%</span></label>
+        <input id="risk" type="range" min="0" max="100" value="45">
+        <div class="range-labels"><span>protect downside</span><span>chase upside</span></div>
+
+        <label for="volatility">Weight uncertainty <span id="volatility-value">12%</span></label>
+        <input id="volatility" type="range" min="0" max="30" value="12">
+        <div class="range-labels"><span>fixed priorities</span><span>fluid priorities</span></div>
+
+        <label for="seed">Analysis seed</label>
+        <div class="split-row seed-row"><input id="seed" value="prism-2026" maxlength="40" autocomplete="off"><button id="random-seed" type="button" aria-label="Generate a random seed">↻</button></div>
+        <div class="seed-meta"><span>reproducible</span><code id="seed-hash">00000000</code></div>
+
+        <button id="analyze" class="primary-button" type="button"><span>Refract decision</span><small>⌘ ↵</small></button>
+        <div class="data-actions"><button id="export" type="button">Export analysis</button><label class="file-button">Import model<input id="import-file" type="file" accept="application/json"></label></div>
+      </aside>
+
+      <div class="result-column">
+        <div class="result-toolbar"><div><p class="eyebrow">Current question</p><h2 id="decision-title">Architecture for a new analytics platform</h2><p id="decision-question">Which technical direction offers the most robust delivery path?</p></div><span id="simulation-label">3,000 futures</span></div>
+        <section class="recommendation-card">
+          <div class="recommendation-copy"><span class="signal">Robust recommendation</span><h3 id="recommendation-name">—</h3><p id="recommendation-explanation">Running uncertainty analysis…</p><div id="recommendation-tags" class="recommendation-tags"></div></div>
+          <div class="confidence-orbit"><div><strong id="win-probability">—</strong><span>win probability</span></div></div>
+          <div class="recommendation-stats"><article><span>Robust index</span><strong id="robust-index">—</strong></article><article><span>Expected regret</span><strong id="expected-regret">—</strong></article><article><span>Downside P10</span><strong id="downside-score">—</strong></article><article><span>Stress stability</span><strong id="stress-stability">—</strong></article></div>
+        </section>
+
+        <section class="ranking-panel">
+          <div class="section-heading"><div><p class="eyebrow">Probability-weighted ranking</p><h2>Options across possible futures</h2></div><span>P10 — mean — P90</span></div>
+          <div id="ranking-list" class="ranking-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="diagnostic-grid">
+      <article class="sensitivity-panel">
+        <div class="section-heading"><div><p class="eyebrow">Tornado analysis</p><h2>What moves the answer?</h2></div><span>relative influence</span></div>
+        <div id="sensitivity-chart" class="sensitivity-chart"></div>
+      </article>
+      <article class="pareto-panel">
+        <div class="section-heading"><div><p class="eyebrow">Efficiency frontier</p><h2>Pareto map</h2></div><div class="axis-selectors"><select id="pareto-x" aria-label="Pareto horizontal criterion"></select><span>×</span><select id="pareto-y" aria-label="Pareto vertical criterion"></select></div></div>
+        <div id="pareto-chart" class="pareto-chart"></div>
+      </article>
+      <article class="pairwise-panel">
+        <div class="section-heading"><div><p class="eyebrow">Head-to-head simulation</p><h2>Pairwise win probability</h2></div><span>row beats column</span></div>
+        <div id="pairwise-matrix" class="pairwise-matrix"></div>
+      </article>
+      <article class="contribution-panel">
+        <div class="section-heading"><div><p class="eyebrow">Transparent utility</p><h2>Score composition</h2></div><span>weighted contributions</span></div>
+        <div id="contribution-chart" class="contribution-chart"></div>
+      </article>
+    </section>
+
+    <section class="model-editor">
+      <div class="section-heading editor-heading"><div><p class="eyebrow">Assumption workbench</p><h2>Edit the model, not just the answer</h2></div><span id="model-shape">5 criteria · 4 options</span></div>
+      <div class="editor-layout">
+        <article class="weight-editor"><div class="panel-heading dark"><span>Criterion weights</span><small id="weight-total">100 total</small></div><div id="weight-controls"></div></article>
+        <article class="evaluation-editor"><div class="panel-heading dark"><span>Values and uncertainty</span><small>estimate ± σ</small></div><div class="table-scroll"><table id="evaluation-table"></table></div><form id="alternative-form" class="alternative-form"><input id="alternative-name" maxlength="50" required placeholder="New option name"><button type="submit">Add averaged option</button></form></article>
+      </div>
+    </section>
+
+    <section class="stress-section">
+      <div class="section-heading"><div><p class="eyebrow">Assumption removal test</p><h2>If one criterion disappears</h2></div><span>leave-one-out stress test</span></div>
+      <div id="stress-tests" class="stress-tests"></div>
+    </section>
+
+    <section class="method-section"><p class="eyebrow">Five diagnostic lenses</p><div class="method-grid"><article><span>01</span><h3>Weighted utility</h3><p>Benefit and cost scales become comparable contributions without hiding direction.</p></article><article><span>02</span><h3>Monte Carlo</h3><p>Values and priorities are perturbed with a seeded model across thousands of futures.</p></article><article><span>03</span><h3>Expected regret</h3><p>Measures how much value is lost when an option is not the best in a simulated future.</p></article><article><span>04</span><h3>Sensitivity</h3><p>Shows which assumptions have enough leverage to change the recommendation.</p></article><article><span>05</span><h3>Pareto efficiency</h3><p>Separates genuine trade-offs from options dominated on every criterion.</p></article></div></section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer><span>Decision Prism Lab · v1.0.0 · 2026</span><span>Decision support, not decision replacement</span></footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

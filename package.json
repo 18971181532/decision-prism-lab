@@ -1,0 +1,23 @@
+{
+  "name": "decision-prism-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Explainable multi-criteria decisions with seeded Monte Carlo robustness, sensitivity, regret, and Pareto analysis.",
+  "scripts": {
+    "test": "node --test",
+    "example": "node scripts/generate-example.mjs",
+    "serve": "python -m http.server 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "decision-analysis",
+    "monte-carlo",
+    "sensitivity-analysis",
+    "pareto-front",
+    "explainability"
+  ],
+  "license": "MIT"
+}
