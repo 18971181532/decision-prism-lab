@@ -23,6 +23,7 @@ Everything runs locally in the browser with zero runtime dependencies.
 - tornado sensitivity analysis and leave-one-criterion-out stress tests;
 - pairwise head-to-head probability matrix;
 - Pareto-efficiency map with selectable axes;
+- minimax-regret analysis for limiting worst-case opportunity loss;
 - visible weighted-score composition;
 - three complete scenarios and support for custom options;
 - JSON import/export with the model and full diagnostic output;

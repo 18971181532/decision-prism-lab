@@ -1,6 +1,6 @@
 {
   "name": "decision-prism-lab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Explainable multi-criteria decisions with seeded Monte Carlo robustness, sensitivity, regret, and Pareto analysis.",

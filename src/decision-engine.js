@@ -360,6 +360,41 @@ export function findParetoFront(input) {
   };
 }
 
+export function analyzeMinimaxRegret(input) {
+  const model = validateDecisionModel(input);
+  const normalized = new Map(model.alternatives.map((alternative) => [
+    alternative.id,
+    Object.fromEntries(model.criteria.map((criterion) => [
+      criterion.id,
+      normalizePerformance(alternative.values[criterion.id].value, criterion),
+    ])),
+  ]));
+  const bestByCriterion = Object.fromEntries(model.criteria.map((criterion) => [
+    criterion.id,
+    Math.max(...model.alternatives.map((alternative) => normalized.get(alternative.id)[criterion.id])),
+  ]));
+  const summaries = model.alternatives.map((alternative) => {
+    const regrets = model.criteria.map((criterion) => ({
+      criterionId: criterion.id,
+      criterionName: criterion.name,
+      regret: Number(((bestByCriterion[criterion.id] - normalized.get(alternative.id)[criterion.id]) * 100).toFixed(4)),
+    }));
+    return {
+      alternativeId: alternative.id,
+      name: alternative.name,
+      maximumRegret: Math.max(...regrets.map((entry) => entry.regret)),
+      meanRegret: Number((regrets.reduce((sum, entry) => sum + entry.regret, 0) / regrets.length).toFixed(4)),
+      worstCriterion: [...regrets].sort((left, right) => right.regret - left.regret || left.criterionId.localeCompare(right.criterionId))[0].criterionId,
+      regrets,
+    };
+  }).sort((left, right) => left.maximumRegret - right.maximumRegret || left.meanRegret - right.meanRegret || left.alternativeId.localeCompare(right.alternativeId));
+  return {
+    recommendation: summaries[0].alternativeId,
+    summaries,
+    bestByCriterion,
+  };
+}
+
 export function runStressTests(input) {
   const model = validateDecisionModel(input);
   const baseWinner = scoreValidatedModel(model)[0].alternativeId;
@@ -382,6 +417,7 @@ export function analyzeDecision(input, suppliedOptions = {}) {
   const monteCarlo = runMonteCarlo(model, suppliedOptions);
   const sensitivity = analyzeSensitivity(model);
   const pareto = findParetoFront(model);
+  const minimaxRegret = analyzeMinimaxRegret(model);
   const stress = runStressTests(model);
   const recommended = deterministic.find((entry) => entry.alternativeId === monteCarlo.recommendation);
   const strongest = [...recommended.contributions].sort((left, right) => right.contribution - left.contribution)[0];
@@ -393,6 +429,7 @@ export function analyzeDecision(input, suppliedOptions = {}) {
     monteCarlo,
     sensitivity,
     pareto,
+    minimaxRegret,
     stress,
     explanation: {
       recommendation: monteCarlo.recommendation,

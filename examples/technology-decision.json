@@ -625,6 +625,154 @@
         ]
       }
     },
+    "minimaxRegret": {
+      "recommendation": "typescript",
+      "summaries": [
+        {
+          "alternativeId": "typescript",
+          "name": "TypeScript modular monolith",
+          "maximumRegret": 23,
+          "meanRegret": 7.48,
+          "worstCriterion": "reliability",
+          "regrets": [
+            {
+              "criterionId": "delivery",
+              "criterionName": "Delivery velocity",
+              "regret": 0
+            },
+            {
+              "criterionId": "reliability",
+              "criterionName": "Reliability",
+              "regret": 23
+            },
+            {
+              "criterionId": "ecosystem",
+              "criterionName": "Ecosystem depth",
+              "regret": 0
+            },
+            {
+              "criterionId": "cost",
+              "criterionName": "Annual operating cost",
+              "regret": 14.4
+            },
+            {
+              "criterionId": "hiring",
+              "criterionName": "Hiring reach",
+              "regret": 0
+            }
+          ]
+        },
+        {
+          "alternativeId": "go",
+          "name": "Go service platform",
+          "maximumRegret": 23,
+          "meanRegret": 13.92,
+          "worstCriterion": "hiring",
+          "regrets": [
+            {
+              "criterionId": "delivery",
+              "criterionName": "Delivery velocity",
+              "regret": 18
+            },
+            {
+              "criterionId": "reliability",
+              "criterionName": "Reliability",
+              "regret": 5
+            },
+            {
+              "criterionId": "ecosystem",
+              "criterionName": "Ecosystem depth",
+              "regret": 18
+            },
+            {
+              "criterionId": "cost",
+              "criterionName": "Annual operating cost",
+              "regret": 5.6
+            },
+            {
+              "criterionId": "hiring",
+              "criterionName": "Hiring reach",
+              "regret": 23
+            }
+          ]
+        },
+        {
+          "alternativeId": "managed",
+          "name": "Managed cloud stack",
+          "maximumRegret": 48,
+          "meanRegret": 17.4,
+          "worstCriterion": "cost",
+          "regrets": [
+            {
+              "criterionId": "delivery",
+              "criterionName": "Delivery velocity",
+              "regret": 6
+            },
+            {
+              "criterionId": "reliability",
+              "criterionName": "Reliability",
+              "regret": 9
+            },
+            {
+              "criterionId": "ecosystem",
+              "criterionName": "Ecosystem depth",
+              "regret": 11
+            },
+            {
+              "criterionId": "cost",
+              "criterionName": "Annual operating cost",
+              "regret": 48
+            },
+            {
+              "criterionId": "hiring",
+              "criterionName": "Hiring reach",
+              "regret": 13
+            }
+          ]
+        },
+        {
+          "alternativeId": "rust",
+          "name": "Rust performance core",
+          "maximumRegret": 53,
+          "meanRegret": 25.2,
+          "worstCriterion": "hiring",
+          "regrets": [
+            {
+              "criterionId": "delivery",
+              "criterionName": "Delivery velocity",
+              "regret": 40
+            },
+            {
+              "criterionId": "reliability",
+              "criterionName": "Reliability",
+              "regret": 0
+            },
+            {
+              "criterionId": "ecosystem",
+              "criterionName": "Ecosystem depth",
+              "regret": 33
+            },
+            {
+              "criterionId": "cost",
+              "criterionName": "Annual operating cost",
+              "regret": 0
+            },
+            {
+              "criterionId": "hiring",
+              "criterionName": "Hiring reach",
+              "regret": 53
+            }
+          ]
+        }
+      ],
+      "bestByCriterion": {
+        "delivery": 0.9,
+        "reliability": 0.95,
+        "ecosystem": 0.94,
+        "cost": 0.6719999999999999,
+        "hiring": 0.91
+      }
+    },
     "stress": {
       "baseWinner": "typescript",
       "stableShare": 1,

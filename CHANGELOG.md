@@ -2,6 +2,15 @@
 
 All notable changes to Decision Prism are documented here.
 
+## [1.1.0] - 2026-07-26
+
+### Added
+
+- Deterministic minimax-regret analysis across single-criterion extreme worlds.
+- Per-alternative maximum regret, mean regret, and worst criterion diagnostics.
+- A visible minimax recommendation alongside the Monte Carlo recommendation.
+- Regression coverage and GitHub Actions continuous integration.
+
 ## [1.0.0] - 2026-07-23
 
 ### Added

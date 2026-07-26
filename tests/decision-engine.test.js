@@ -5,6 +5,7 @@ import {
   SCENARIO_PRESETS,
   SeededRandom,
   analyzeDecision,
+  analyzeMinimaxRegret,
   analyzeSensitivity,
   clonePreset,
   findParetoFront,
@@ -125,6 +126,22 @@ test("Pareto analysis identifies strict domination", () => {
   assert.ok(pareto.dominatedBy.weak.length >= 1);
 });
 
+test("minimax regret recommends the smallest worst-case opportunity loss", () => {
+  const result = analyzeMinimaxRegret(compactModel());
+  assert.equal(result.summaries.length, 3);
+  assert.equal(result.recommendation, result.summaries[0].alternativeId);
+  assert.ok(result.summaries.every((entry) => entry.maximumRegret >= 0));
+  assert.ok(result.summaries.every((entry) => entry.regrets.length === 2));
+  assert.ok(result.summaries.every((entry, index) => index === 0 || result.summaries[index - 1].maximumRegret <= entry.maximumRegret));
+});
+
+test("criterion leaders have zero regret on their strongest criterion", () => {
+  const result = analyzeMinimaxRegret(compactModel());
+  for (const criterionId of ["benefit", "cost"]) {
+    assert.ok(result.summaries.some((entry) => entry.regrets.find((regret) => regret.criterionId === criterionId).regret === 0));
+  }
+});
+
 test("criterion removal stress tests report stability", () => {
   const stress = runStressTests(compactModel());
   assert.equal(stress.cases.length, 2);
@@ -176,4 +193,5 @@ test("full analysis is serializable and exposes recommendation evidence", () => 
   assert.equal(restored.explanation.recommendation, restored.monteCarlo.recommendation);
   assert.ok(restored.explanation.strongestContribution > 0);
   assert.ok(restored.stress.cases.length > 0);
+  assert.ok(restored.minimaxRegret.summaries.length > 0);
 });

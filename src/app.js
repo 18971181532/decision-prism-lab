@@ -91,7 +91,8 @@ class DecisionPrismApp {
     $("#downside-score").textContent = number(summary.p10);
     $("#stress-stability").textContent = percent(this.analysis.stress.stableShare);
     $(".confidence-orbit").style.setProperty("--confidence", `${summary.probabilityBest * 360}deg`);
-    $("#recommendation-tags").innerHTML = `<span style="--tag:${alternative.color}">Pareto ${this.analysis.pareto.front.includes(recommendedId) ? "efficient" : "dominated"}</span><span>${this.analysis.sensitivity.filter((entry) => entry.winnerChanges > 0).length} sensitive criteria</span><span>${this.analysis.monteCarlo.simulations.toLocaleString()} futures</span>`;
+    const minimax = this.model.alternatives.find((entry) => entry.id === this.analysis.minimaxRegret.recommendation);
+    $("#recommendation-tags").innerHTML = `<span style="--tag:${alternative.color}">Pareto ${this.analysis.pareto.front.includes(recommendedId) ? "efficient" : "dominated"}</span><span>Minimax: ${escapeHtml(minimax.name)}</span><span>${this.analysis.sensitivity.filter((entry) => entry.winnerChanges > 0).length} sensitive criteria</span><span>${this.analysis.monteCarlo.simulations.toLocaleString()} futures</span>`;
     this.renderRanking();
     this.renderSensitivity();
     this.renderPairwise();
